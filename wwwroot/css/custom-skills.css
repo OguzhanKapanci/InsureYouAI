@@ -1,0 +1,88 @@
+﻿.skill-area {
+    background-color: #f9f9f9; /* Arka planı hafif gri yaparak beyaz kartı öne çıkarıyoruz */
+}
+
+.skills-img img {
+    width: 100%;
+    height: 550px; /* Sabit bir yükseklik vererek hizayı garantiliyoruz */
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Beyaz Kartın Tasarımı */
+.skills-content-card {
+    background: #ffffff;
+    padding: 60px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    height: 100%; /* Fotoğrafla aynı boyda olması için */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-left: -80px; /* Görseldeki gibi fotoğrafın üzerine taşma efekti */
+    position: relative;
+    z-index: 2;
+}
+
+/* Progress Bar Kapsayıcısı */
+.skill-bar {
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 10px;
+    position: relative;
+    margin-top: 45px; /* Kutucuğun sığması için boşluğu artırdık */
+    overflow: visible !important; /* Kutucuğun görünmesi için kritik */
+}
+
+.skill-per {
+    height: 100%;
+    background-color: #446ee7;
+    border-radius: 10px;
+    position: relative;
+    display: block;
+}
+
+    /* Yüzde kutucuğu */
+    .skill-per::after {
+        content: attr(data-per);
+        position: absolute;
+        /* Çubuğun bittiği en sağ noktaya odaklanır */
+        right: 0;
+        top: -35px;
+        background: #446ee7;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        font-weight: bold;
+        /* Kutucuğun sağ kenarını değil, merkezini tam uca getirir */
+        transform: translateX(50%);
+        white-space: nowrap;
+        z-index: 10;
+    }
+
+    /* Kutucuğun altındaki ok */
+    .skill-per::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: -12px;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-top: 6px solid #446ee7;
+        transform: translateX(50%);
+        z-index: 10;
+    }
+
+/* Mobil uyum için margin-left'i sıfırlıyoruz */
+@media (max-width: 991px) {
+    .skills-content-card {
+        margin-left: 0;
+        margin-top: -50px;
+        padding: 30px;
+    }
+
+    .skills-img img {
+        height: 400px;
+    }
+}

@@ -1,0 +1,32 @@
+﻿
+<div id="comments" class="comments-area mt-45">
+    <div id="respond" class="comment-respond">
+        <h3 class="comment-reply-title mb-30">Bir Yorum Yapın</h3>
+
+        @if (TempData["CommentError"] is string commentError)
+        {
+            <div class="alert alert-danger">@commentError</div>
+        }
+
+        @if (User.Identity?.IsAuthenticated != true)
+        {
+            <p>Yorum yapmak için <a href="/Login/Index?returnUrl=@Context.Request.Path">giriş yapın</a>.</p>
+        }
+        else
+        {
+
+        <form asp-action="AddComment" asp-controller="Blog" method="post">
+
+            <input type="hidden" name="ArticleId" value="@ViewContext.RouteData.Values["id"]" />
+            <div class="row">
+                <div class="col-12 mb-20">
+                    <textarea name="CommentDetail" placeholder="Yorumunuzu buraya yazın..." rows="6" class="form-control" required></textarea>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Yorumu Gönder</button>
+                </div>
+            </div>
+        </form>
+        }
+    </div>
+</div>

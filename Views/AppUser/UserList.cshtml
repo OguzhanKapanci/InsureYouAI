@@ -1,0 +1,46 @@
+﻿@model List<AppUser>
+@{
+    Layout = "~/Views/Shared/AdminLayout/_AdminLayout.cshtml";
+    int count = 0;
+}
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex align-items-center">
+            <h5 class="mb-0">Kullanıcı Listesi</h5>
+        </div>
+        <div class="table-responsive mt-3">
+            <table class="table align-middle">
+                <thead class="table-secondary">
+                    <tr>
+                        <th>#</th>
+                        <th>Ad Soyad</th>
+                        <th>Durum</th>
+                        <th>Profil</th>
+                        <th>Yorumlar</th>
+                    </tr>
+                </thead>
+                <tbody>
+
+                    @foreach (var item in Model)
+                    {
+                        count++;
+                        <tr>
+                            <td>@count</td>
+                            <td>@item.Name @item.SurName</td>
+                            <td>
+                                <a href="#" class="btn btn-info">Durum</a>
+                            </td>
+                            <td>
+                                <a asp-controller="AppUser" asp-action="UserProfileWithAI" asp-route-id="@item.Id" class="btn btn-warning">Profil</a>
+                            </td>
+                            <td>
+                                <a asp-controller="AppUser" asp-action="UserCommentsProfileWithAI" asp-route-id="@item.Id" class="btn btn-danger">Yorumlar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,57 @@
+﻿@{
+    Layout = null;
+}
+
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+    @await Component.InvokeAsync("DefaultHeadComponentPartial")
+
+<body>
+    <header class="header-area header-three">
+        @await Component.InvokeAsync("DefaultHeaderComponentPartial")
+        @await Component.InvokeAsync("DefaultHeaderContactComponentPartial")
+        @await Component.InvokeAsync("DefaultNavbarComponentPartial")
+    </header>
+
+    @await Component.InvokeAsync("DefaultMobileMenuComponentPartial")
+
+    <main>
+
+        @await Component.InvokeAsync("BlogListBreadcrumbComponentPartial")
+
+        <section class="inner-blog pt-120 pb-120">
+            <div class="container">
+                <div class="row">
+
+                    <div class="col-sm-12 col-md-12 col-lg-8">
+                        @await Component.InvokeAsync("BlogListAllBlogsComponentPartial")
+                    </div>
+                    <!-- #right side -->
+                    <div class="col-sm-12 col-md-12 col-lg-4">
+                        <aside class="sidebar-widget">
+                            
+                            @await Html.PartialAsync("~/Views/Blog/GetBlog.cshtml")
+
+                            @await Component.InvokeAsync("BlogListSocialMediaComponentPartial")
+
+                            @await Component.InvokeAsync("BlogListCategoriesComponentPartial")
+
+                            @await Component.InvokeAsync("BlogListLast3RecentPostsComponentPartial")
+
+                            @await Component.InvokeAsync("BlogListTagComponentPartial")
+                           
+                        </aside>
+                       
+                    </div>
+                    <!-- #right side end -->
+                </div>
+            </div>
+        </section>
+        @await Html.PartialAsync("~/Views/Default/SubscribeEmail.cshtml")
+    </main>
+    @await Component.InvokeAsync("DefaultFooterComponentPartial")
+
+    @await Component.InvokeAsync("DefaultScriptsComponentPartial")
+</body>
+</html>

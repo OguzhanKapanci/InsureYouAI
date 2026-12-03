@@ -1,0 +1,121 @@
+﻿<link rel="stylesheet" href="~/css/BlogListBreadcrumb.css" asp-append-version="true" />
+
+<style>
+    /* Section yüksekliğini ve içeriği ortalamayı sağlar */
+    #dynamic-breadcrumb {
+        height: 600px; /* Burayı ihtiyacına göre 700px veya 80vh yapabilirsin */
+        display: flex;
+        align-items: center; /* Dikeyde ortalar */
+        transition: background-image 1.5s ease-in-out; /* Resim geçişini yumuşatır */
+        position: relative;
+    }
+
+        /* Resmin üzerine hafif bir karartma atarak yazıların okunurluğunu artırır */
+        #dynamic-breadcrumb::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+    .breadcrumb-wrap {
+        position: relative;
+        z-index: 2; /* Yazıları karartmanın üzerine çıkarır */
+    }
+
+    #typing-title {
+        font-size: 45px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 20px;
+        transition: text-shadow 0.5s ease;
+    }
+
+    .cursor {
+        border-right: 3px solid #ff5e14;
+        margin-left: 5px;
+        animation: blink 0.7s infinite;
+    }
+
+    @@keyframes blink {
+        0%, 100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0;
+        }
+    }
+</style>
+
+<section id="dynamic-breadcrumb" class="breadcrumb-area d-flex align-items-center"
+         style="background-image: url('/defaultimages/coverimages/cover0.png');
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;">
+
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-xl-12 col-lg-12">
+                <div class="breadcrumb-wrap text-left">
+                    <div class="breadcrumb-title">
+                        <h2 id="typing-title"></h2>
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb" style="background: transparent; padding: 0;">
+                                <li class="breadcrumb-item"><a href="/" style="color: #eee;">Ana Sayfa</a></li>
+                                <li class="breadcrumb-item active" aria-current="page" style="color: #ff5e14;">Blog</li>
+                            </ol>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const titleElement = document.getElementById('typing-title');
+        const text = "Kapancı Insure Bloglar";
+        const images = [
+            '/defaultimages/coverimages/cover0.png',
+            '/defaultimages/coverimages/cover1.jpg',
+            '/defaultimages/coverimages/cover2.jpg',
+            '/defaultimages/coverimages/cover3.jpg',
+            '/defaultimages/coverimages/cover4.jpg',
+            '/defaultimages/coverimages/cover5.jpg'
+        ];
+
+        let currentIndex = 0;
+        let charIndex = 0;
+        const section = document.getElementById('dynamic-breadcrumb');
+
+        function typeWriter() {
+            if (charIndex < text.length) {
+                titleElement.innerHTML = text.substring(0, charIndex + 1) + '<span class="cursor"></span>';
+                charIndex++;
+                setTimeout(typeWriter, 100);
+            } else {
+                titleElement.innerHTML = text;
+            }
+        }
+
+        function changeBackground() {
+            currentIndex = (currentIndex + 1) % images.length;
+            section.style.backgroundImage = `url('${images[currentIndex]}')`;
+
+            titleElement.style.textShadow = "0 0 20px rgba(255,255,255,0.8), 0 0 30px #ff5e14";
+
+            setTimeout(() => {
+                titleElement.style.textShadow = "none";
+            }, 1000);
+        }
+
+        typeWriter();
+        setInterval(changeBackground, 10000);
+    });
+</script>

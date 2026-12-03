@@ -1,0 +1,11 @@
+﻿@model IEnumerable<Category>
+
+<section id="categories-1" class="widget widget_categories">
+    <h2 class="widget-title">Categories</h2>
+    <ul>
+        @foreach (var item in Model)
+        {
+            <li class="cat-item cat-item-16"><a href="#">@item.CategoryName</a> (0)</li>
+        }  
+    </ul>
+</section>

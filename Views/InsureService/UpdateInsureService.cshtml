@@ -1,0 +1,24 @@
+﻿@model InsureService
+
+@{
+    ViewData["Title"] = "UpdateInsureService";
+    Layout = "~/Views/Shared/AdminLayout/_AdminLayout.cshtml";
+}
+
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex align-items-center">
+            <h5 class="mb-0">Hizmet Düzenleme</h5>
+        </div>
+        <form method="post">
+            <input type="hidden" asp-for="InsureServiceId" />
+            <label>Başlık</label>
+            <input type="text" asp-for="InsureServiceTitle" class="form-control" />
+            <br />
+            <label>Açıklama</label>
+            <input type="text" asp-for="InsureServiceDetails" class="form-control" />
+            <br />
+            <button class="btn btn-success">Hizmeti Kaydet</button>
+        </form>
+    </div>
+</div>

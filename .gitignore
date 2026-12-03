@@ -1,0 +1,24 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.rsuser
+.vscode/
+.idea/
+TestResults/
+publish/
+*.log
+
+## Gizli bilgiler - asla commit etmeyin
+appsettings.*.local.json
+*.pfx
+.env
+
+## İşletim sistemi
+.DS_Store
+Thumbs.db
+desktop.ini
+._*

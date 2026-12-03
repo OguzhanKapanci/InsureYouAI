@@ -1,0 +1,36 @@
+﻿/* defaultimages.css */
+
+/* Logonun etrafındaki fazlalıkları dikeyde keser ve sağa genişletir */
+.logo-container {
+    display: inline-block !important;
+    overflow: hidden; /* Kesme işlemini bu yapar */
+    vertical-align: middle;
+    max-height: 80px; /* Logonun duracağı maksimum yükseklik */
+}
+
+.custom-logo {
+    width: 280px !important; /* Sağa doğru genişlik */
+    height: auto;
+    display: block !important;
+    /* Dikey Kesme Ayarı: 
+       Bu değerlerle oynayarak alt-üst kesme miktarını ayarlayabilirsin */
+    margin-top: -30px !important;
+    margin-bottom: -30px !important;
+    /* Görseli biraz büyütüp kutuya sığdırır (kesmeyi netleştirir) */
+    transform: scale(1.1);
+    object-fit: contain;
+}
+
+/* Ekran küçüldüğünde logonun gitmesini engelleyen ve boyutu mobilde koruyan kod */
+@media (max-width: 991px) {
+    .header-mid, .logo-container, .logo {
+        display: block !important;
+        visibility: visible !important;
+    }
+
+    .custom-logo {
+        width: 180px !important; /* Mobilde biraz daha makul bir genişlik */
+        margin-top: -10px !important;
+        margin-bottom: -10px !important;
+    }
+}

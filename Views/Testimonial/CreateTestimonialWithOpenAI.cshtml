@@ -1,0 +1,40 @@
+﻿@{
+    ViewData["Title"] = "CreateTestimonialWithOpenAI";
+    Layout = "~/Views/Shared/AdminLayout/_AdminLayout.cshtml";
+    var testimonials = ViewBag.testimonials as List<string>;
+}
+
+<div class="card">
+    <div class="card-body">
+
+        <div class="d-flex align-items-center">
+            <h5 class="mb-0">
+                OpenAI ile Yapay Zeka Destekli Referans Yorumları
+            </h5>
+        </div>
+
+        <br />
+
+        <form method="post">
+            <button class="btn btn-primary">
+                AI ile Testimonial Oluştur
+            </button>
+        </form>
+
+        <br /><br />
+
+        @if (testimonials != null && testimonials.Any())
+        {
+            <hr />
+            <h5>Oluşturulan AI Referans Yorumları:</h5>
+
+            <ul class="list-group mt-3">
+                @foreach (var item in testimonials)
+                {
+                    <li class="list-group-item">@item</li>
+                }
+            </ul>
+        }
+
+    </div>
+</div>

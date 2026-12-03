@@ -1,0 +1,61 @@
+﻿@{
+    Layout = null;
+}
+
+<!doctype html>
+<html class="no-js" lang="zxx">
+
+    @await Component.InvokeAsync("DefaultHeadComponentPartial")
+
+<body>
+    <header class="header-area header-three">
+        @await Component.InvokeAsync("DefaultHeaderComponentPartial")
+        @await Component.InvokeAsync("DefaultHeaderContactComponentPartial")
+        @await Component.InvokeAsync("DefaultNavbarComponentPartial")
+    </header>
+
+
+    @await Component.InvokeAsync("DefaultMobileMenuComponentPartial")
+    
+    <!-- main-area -->
+    <main>
+
+        <!-- inner-blog -->
+        <section class="inner-blog b-details-p pt-120 pb-120">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="blog-details-wrap">
+                            @await Component.InvokeAsync("BlogDetailContentComponentPartial", new { id = ViewBag.i })
+                            @await Component.InvokeAsync("BlogDetailNextAndPrevPostComponentPartial")
+                            @await Component.InvokeAsync("BlogDetailAboutAuthorComponentPartial")
+                            @await Component.InvokeAsync("BlogDetailCommentListComponentPartial", new { id = ViewBag.i })
+                            @await Html.PartialAsync("~/Views/Blog/AddComment.cshtml", new { ArticleId = ViewBag.i })
+
+                        </div>
+                    </div>
+                    <!-- #right side -->
+                    <div class="col-sm-12 col-md-12 col-lg-4">
+                        <aside class="sidebar-widget">
+                            @await Html.PartialAsync("~/Views/Blog/GetBlog.cshtml")
+
+                            @await Component.InvokeAsync("BlogListSocialMediaComponentPartial")
+
+                            @await Component.InvokeAsync("BlogListCategoriesComponentPartial")
+
+                            @await Component.InvokeAsync("BlogListLast3RecentPostsComponentPartial")
+
+                            @await Component.InvokeAsync("BlogListTagComponentPartial")
+                        </aside>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        @await Html.PartialAsync("~/Views/Default/SubscribeEmail.cshtml")
+    </main>
+    @await Component.InvokeAsync("DefaultFooterComponentPartial")
+
+    @await Component.InvokeAsync("DefaultScriptsComponentPartial")
+</body>
+</html>
