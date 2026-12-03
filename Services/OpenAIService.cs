@@ -13,10 +13,6 @@ public class OpenAIOptions
     public string ImageModel { get; set; } = "dall-e-2";
 }
 
-/// <summary>
-/// OpenAI isteklerini tek bir yerden yönetir. API anahtarı koddan değil,
-/// yapılandırmadan (user-secrets / ortam değişkeni) okunur.
-/// </summary>
 public class OpenAIService
 {
     private readonly HttpClient _client;

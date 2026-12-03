@@ -22,7 +22,6 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/Login/AccessDenied";
 });
 
-// Harici API ayarları: değerler appsettings / user-secrets / ortam değişkenlerinden okunur
 builder.Services.Configure<OpenAIOptions>(builder.Configuration.GetSection(OpenAIOptions.SectionName));
 builder.Services.Configure<GoogleCloudOptions>(builder.Configuration.GetSection(GoogleCloudOptions.SectionName));
 builder.Services.AddHttpClient<OpenAIService>(client => client.Timeout = TimeSpan.FromMinutes(2));

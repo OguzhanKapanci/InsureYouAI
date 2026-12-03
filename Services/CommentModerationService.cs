@@ -14,10 +14,6 @@ public class GoogleCloudOptions
 
 public record ModerationResult(bool IsToxic, double Score, string TranslatedText);
 
-/// <summary>
-/// Yorumu Google Translate ile İngilizceye çevirir ve Perspective API ile toksiklik skorunu ölçer.
-/// API anahtarı tanımlı değilse moderasyon atlanır.
-/// </summary>
 public class CommentModerationService
 {
     private readonly HttpClient _client;
@@ -48,7 +44,6 @@ public class CommentModerationService
         {
             comment = new { text = english },
             languages = new[] { "en" },
-            // Dictionary: JSON serileştiricinin "TOXICITY" anahtarını küçültmesini engeller
             requestedAttributes = new Dictionary<string, object> { ["TOXICITY"] = new { } }
         };
 
@@ -76,7 +71,7 @@ public class CommentModerationService
         if (!response.IsSuccessStatusCode)
         {
             _logger.LogError("Translate API hatası: {Error}", await response.Content.ReadAsStringAsync());
-            return text; // Çeviri olmazsa orijinal metinle devam et
+            return text;
         }
 
         var json = await response.Content.ReadFromJsonAsync<JsonElement>();

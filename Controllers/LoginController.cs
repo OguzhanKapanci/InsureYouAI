@@ -37,7 +37,6 @@ public class LoginController : Controller
 
         if (result.Succeeded)
         {
-            // Open redirect'e karşı yalnızca site içi adreslere yönlendir
             if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
             {
                 return LocalRedirect(returnUrl);

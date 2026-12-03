@@ -17,10 +17,6 @@ public class AdminUserOptions
     public string Password { get; set; } = string.Empty;
 }
 
-/// <summary>
-/// Uygulama açılırken Admin rolünü oluşturur. "AdminUser" ayarları verilmişse
-/// o kullanıcıyı oluşturur (yoksa) ve Admin rolüne ekler.
-/// </summary>
 public static class AdminSeeder
 {
     public static async Task SeedAsync(IServiceProvider services)
@@ -72,7 +68,6 @@ public static class AdminSeeder
         }
         catch (Exception ex)
         {
-            // Veritabanı henüz oluşturulmamışsa uygulama yine de açılsın
             logger.LogError(ex, "Admin rolü/kullanıcısı oluşturulurken hata oluştu. 'dotnet ef database update' çalıştırıldı mı?");
         }
     }

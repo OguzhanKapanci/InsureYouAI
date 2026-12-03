@@ -109,7 +109,6 @@ public class AppUserController : Controller
         return View();
     }
 
-    /// <summary>Kullanıcıyı bulur ve profil kartı için ViewBag'i doldurur.</summary>
     private async Task<AppUser?> LoadUserAsync(string id)
     {
         if (string.IsNullOrEmpty(id))
